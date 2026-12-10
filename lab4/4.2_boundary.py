@@ -96,22 +96,29 @@ def print_table(name, order, x, y1, y2, y_exact, digits):
     error1 = np.abs(y1 - y_exact)
     error2 = np.abs(y2[::2] - y_exact)
     rr = np.abs(y2[::2] - y1) / (2**order - 1)
-    print()
-    print(name, ", порядок p =", order)
-    print("x   y(h)   точное y   y(h/2)   ошибка h   ошибка h/2   оценка РР для h/2")
+
+    print(f"\n{name} (порядок p = {order})")
+    print(
+        f"{'x':>6} {'y(h)':>12} {'Точное y':>12} "
+        f"{'y(h/2)':>12} {'Погрешность h':>15} "
+        f"{'Погрешность h/2':>17} {'Оценка РР':>12}"
+    )
+
     for k in range(len(x)):
         print(
-            np.round(x[k], 2),
-            np.round(y1[k], digits),
-            np.round(y_exact[k], digits),
-            np.round(y2[2 * k], digits),
-            error1[k],
-            error2[k],
-            rr[k],
+            f"{x[k]:6.2f} "
+            f"{y1[k]:12.{digits}f} "
+            f"{y_exact[k]:12.{digits}f} "
+            f"{y2[2*k]:12.{digits}f} "
+            f"{error1[k]:15.6f} "
+            f"{error2[k]:17.6f} "
+            f"{rr[k]:12.6f}"
         )
-    print("Максимум ошибки при h:", error1.max())
-    print("Максимум ошибки при h/2:", error2.max())
-    print("Максимум оценки Рунге-Ромберга:", rr.max())
+
+    print(f"\nМаксимальная погрешность при h:   {error1.max():.6f}")
+    print(f"Максимальная погрешность при h/2: {error2.max():.6f}")
+    print(f"Максимальная оценка Рунге — Ромберга: {rr.max():.6f}")
+
     return error1
 
 

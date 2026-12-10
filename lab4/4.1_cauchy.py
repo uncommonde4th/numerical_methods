@@ -83,29 +83,35 @@ def main():
         rr = np.abs(y2[::2] - y1) / (2**p - 1)
         results.append((name, y1, y2, error1))
 
-        print()
-        print(name, ", порядок p =", p)
+        print(f"\nМетод: {name} (порядок p = {p})")
+        print("-" * 105)
         print(
-            "x   y(h)   z(h)   точное y   y(h/2)   ошибка h   ошибка h/2   оценка РР для h/2"
+            f"{'x':>5} {'y(h)':>10} {'z(h)':>10} "
+            f"{'Точное':>10} {'y(h/2)':>10} "
+            f"{'Погр. h':>12} {'Погр. h/2':>12} {'Оценка РР':>12}"
         )
+        print("-" * 105)
+
         for k in range(n + 1):
             print(
-                np.round(x[k], 2),
-                np.round(y1[k], digits),
-                np.round(z1[k], digits),
-                np.round(y_exact[k], digits),
-                np.round(y2[2 * k], digits),
-                error1[k],
-                error2[k],
-                rr[k],
+                f"{x[k]:5.2f} "
+                f"{y1[k]:10.{digits}f} "
+                f"{z1[k]:10.{digits}f} "
+                f"{y_exact[k]:10.{digits}f} "
+                f"{y2[2*k]:10.{digits}f} "
+                f"{error1[k]:12.6f} "
+                f"{error2[k]:12.6f} "
+                f"{rr[k]:12.6f}"
             )
-        print("Максимум ошибки при h:", error1.max())
-        print("Максимум ошибки при h/2:", error2.max())
-        print("Максимум оценки Рунге-Ромберга:", rr.max())
+
+        print("-" * 105)
+        print(f"Наибольшая ошибка при h = {h}: {error1.max():.6f}")
+        print(f"Наибольшая ошибка при h/2 = {h/2}: {error2.max():.6f}")
+        print(f"Наибольшая оценка Рунге — Ромберга: {rr.max():.6f}")
 
     best = min(results, key=lambda r: r[3].max())
     print()
-    print("Меньше всего ошибка при шаге h у метода:", best[0])
+    print(f"\nНаиболее точный метод при шаге h = {h}: {best[0]}")
 
     xx = np.linspace(x0, xn, 200)
     plt.figure()
